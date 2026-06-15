@@ -40,8 +40,8 @@ section,header,footer{position:relative;z-index:1}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding:18px 28px;border-bottom:1px solid var(--line);max-width:1140px;margin:0 auto;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em}
-.brand .dot{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--em2),var(--em-deep));
-  display:grid;place-items:center;font-family:var(--fd);color:#04100c;font-weight:700;font-size:1.1rem;flex:0 0 auto}
+.brand .dot{width:42px;height:42px;flex:0 0 auto;display:block}
+.brand .dot svg{width:100%;height:100%;display:block}
 .brand .bt{display:flex;flex-direction:column;line-height:1.12}
 .brand .bt b{font-family:var(--fd);font-size:1.05rem;letter-spacing:.04em}
 .brand .bt small{font-weight:500;color:var(--dim);font-size:.74rem;letter-spacing:.03em;margin-top:2px}
@@ -98,8 +98,8 @@ section,header,footer{position:relative;z-index:1}
 .winner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px;
   background:linear-gradient(100deg,rgba(46,189,119,.14),transparent);border:1px solid var(--line2);
   border-left:3px solid var(--gold);border-radius:16px;padding:16px 22px}
-.badge{font-family:var(--fd);font-weight:800;font-size:13px;letter-spacing:.16em;color:#06130D;background:var(--gold);
-  padding:6px 13px;border-radius:8px}
+.winner .badge{font-family:var(--fd);font-weight:800;font-size:13px;letter-spacing:.16em;color:#000;background:var(--gold);
+  padding:7px 14px;border-radius:8px}
 .winner b{font-size:1.15rem}
 .winner span{color:var(--dim)}
 .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
@@ -170,10 +170,11 @@ tr.win td:first-child{color:var(--mint);font-weight:700;box-shadow:inset 3px 0 0
 .contrib b{color:var(--mint);font-weight:600}
 
 /* faq */
-.faq{display:grid;gap:14px}
-.qa{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:20px 24px;break-inside:avoid}
+.faq{display:grid;gap:14px;counter-reset:qa}
+.qa{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:20px 24px;break-inside:avoid;counter-increment:qa}
 .qa .q{display:flex;gap:14px;align-items:flex-start;font-weight:700;color:var(--mint);font-size:1.06rem;line-height:1.4}
-.qa .q .mk{font-family:var(--fd);color:var(--em);flex:0 0 auto}
+.qa .q .mk{font-family:var(--fd);color:var(--em2);font-weight:700;flex:0 0 auto;min-width:1.7em;text-align:right}
+.qa .q .mk::before{content:counter(qa) "."}
 .qa .a{margin:10px 0 0 36px;color:var(--dim)}
 .qa .a b{color:var(--mint);font-weight:600}
 @media(max-width:880px){.qa .a{margin-left:0}}
@@ -246,6 +247,28 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}
 .calc-note{margin-top:20px;color:var(--mint);font-size:.96rem;border-left:2px solid var(--em);padding-left:16px}
 .calc-foot{margin-top:12px;color:var(--faint);font-size:.84rem}
 @media(max-width:880px){.crow{grid-template-columns:104px 1fr 104px}}
+.calc-h{font-family:var(--fd);font-weight:700;font-size:1.22rem;color:var(--mint);margin:34px 0 14px;display:flex;align-items:center;gap:12px}
+.calc-h:first-of-type{margin-top:8px}
+.calc-h span{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--em2),var(--em-deep));color:#04100c;font-size:1rem}
+.ctbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.ctbl{border-collapse:collapse;width:100%;min-width:860px;font-size:.9rem}
+.ctbl th{background:rgba(11,61,46,.6);color:var(--dim);font-weight:600;font-size:.74rem;padding:11px 8px;text-align:center;border-bottom:1px solid var(--line)}
+.ctbl th.out{color:var(--em2)}
+.ctbl td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:center}
+.ctbl tr:last-child td{border-bottom:none}
+.ctbl input{width:100%;min-width:54px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:7px;
+  color:var(--mint);font-family:var(--fs);font-size:.88rem;padding:7px 8px;text-align:right;outline:none}
+.ctbl input.nm{text-align:left;min-width:120px}
+.ctbl input:focus{border-color:var(--em2);background:rgba(46,189,119,.08)}
+.ctbl input::-webkit-outer-spin-button,.ctbl input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.ctbl .res{font-family:var(--fd);font-weight:700;color:var(--em2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctbl .res.best{color:var(--gold)}
+.ctbl .del{cursor:pointer;color:var(--faint);background:none;border:none;font-size:1.25rem;line-height:1;padding:3px 7px;border-radius:6px}
+.ctbl .del:hover{color:var(--red);background:rgba(233,106,106,.12)}
+.btn2{margin-top:14px;cursor:pointer;background:rgba(46,189,119,.12);border:1px solid var(--line2);color:var(--em2);
+  font-family:var(--fd);font-weight:600;font-size:.92rem;padding:10px 18px;border-radius:10px;transition:background .2s ease}
+.btn2:hover{background:rgba(46,189,119,.2)}
 
 /* animation */
 .anim-on .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
@@ -281,7 +304,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}
 <div class="bgrid"></div>
 
 <header class="top">
-  <div class="brand"><span class="dot">λ</span><span class="bt"><b>Мурзакаев Наиль Ильмирович</b><small>группа ЛАм-ТЛДП-24-1</small></span></div>
+  <div class="brand"><span class="dot"><svg viewBox="0 0 40 40" role="img" aria-label="Эмблема СПбГЛТУ"><defs><linearGradient id="lgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E9B63"/><stop offset="1" stop-color="#0B3D2E"/></linearGradient></defs><polygon points="20.00,1.00 23.45,1.32 24.28,5.42 26.86,6.44 30.27,4.02 33.01,6.15 31.49,10.05 33.11,12.30 37.28,12.11 38.43,15.38 35.05,17.84 35.19,20.61 38.81,22.70 38.00,26.08 33.83,26.31 32.45,28.72 34.36,32.44 31.86,34.85 28.22,32.79 25.76,34.07 25.35,38.23 21.95,38.90 20.00,35.20 17.24,34.95 14.65,38.23 11.42,36.95 11.78,32.79 9.59,31.08 5.64,32.44 3.62,29.63 6.17,26.31 5.26,23.70 1.19,22.70 1.02,19.24 4.95,17.84 5.60,15.14 2.72,12.11 4.44,9.10 8.51,10.05 10.51,8.12 9.73,4.02 12.80,2.42 15.72,5.42 18.44,4.88" fill="url(#lgG)" stroke="#36E08C" stroke-width="0.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="14.2" fill="#0B3D2E" stroke="#2EBD77" stroke-width="0.8"/><rect x="18.8" y="27.4" width="2.4" height="3.6" rx="0.4" fill="#E8F5EE"/><polygon points="12.4,28.2 27.6,28.2 20,19.4" fill="#E8F5EE"/><polygon points="13.6,23.4 26.4,23.4 20,15.2" fill="#E8F5EE"/><polygon points="14.8,18.6 25.2,18.6 20,11.4" fill="#E8F5EE"/><text x="20" y="34.2" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="3.6" font-weight="700" fill="#9DE6BC" letter-spacing="0.3">1803</text></svg></span><span class="bt"><b>Мурзакаев Наиль Ильмирович</b><small>группа ЛАм-ТЛДП-24-1</small></span></div>
   <div class="meta">Магистерская диссертация · СПбГЛТУ · 2026</div>
 </header>
 
@@ -456,7 +479,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}
   <div class="lab"><span class="no">06</span><h2>Что кому ставить</h2></div>
   <p class="intro">Универсального ответа нет. Геометрию выбирают под масштаб цеха.</p>
   <div class="matrix">
-    <div class="mrow"><div class="scale">Микроцех<small>до 4 000 пог. м/мес</small></div><div class="geo">отечественные фрезы <b>30°</b>, минимальный вход</div></div>
+    <div class="mrow"><div class="scale">Микроцех<small>до 4 000 пог. м/мес</small></div><div class="geo">фрезы <b>30°</b>, минимальный вход</div></div>
     <div class="mrow"><div class="scale">Малое<small>4 000–12 000 пог. м/мес</small></div><div class="geo">сегмент <b>30°–35°</b>, сменные ножи SmartJointer</div></div>
     <div class="mrow"><div class="scale">Среднее<small>около 40 000 пог. м/мес</small></div><div class="geo">угол <b>35°–54°</b>, оптимум — <b>DIAREX 48°</b></div></div>
     <div class="mrow"><div class="scale">Крупное<small>высокий объём</small></div><div class="geo">связка <b>DIAREX 48°</b> и <b>p-System 70°</b></div></div>
@@ -470,7 +493,9 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}
 
 <section class="section"><div class="wrap">
   <div class="lab"><span class="no">07</span><h2>Посчитайте под свой цех</h2></div>
-  <p class="intro">Потяните ползунок. NPV каждого мероприятия пересчитается под ваш объём кромки. Модель та же, что в работе: горизонт 3 года, ставка 20 %, экономия растёт пропорционально объёму.</p>
+  <p class="intro">Два калькулятора. Первый показывает, как мои мероприятия ведут себя под ваш объём кромки. Второй считает с нуля под любые ваши фрезы.</p>
+
+  <h3 class="calc-h"><span>1</span> Объём кромки и NPV мероприятий</h3>
   <div class="calc">
     <div class="calc-top">
       <label for="vol">Объём кромки в месяц</label>
@@ -480,7 +505,28 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}
     <div class="ticks"><span>2 000</span><span>40 000</span><span>80 000</span></div>
     <div id="bars" class="calc-bars"></div>
     <p id="benote" class="calc-note"></p>
-    <p class="calc-foot">Пороги окупаемости из расчёта: М2 — 11 369, М1 — 13 792, М6 — 14 457, М3 — 27 019 пог. м/мес.</p>
+    <p class="calc-foot">Модель из работы: горизонт 3 года, ставка 20 %, экономия растёт пропорционально объёму. Пороги окупаемости: М2 — 11 369, М1 — 13 792, М6 — 14 457, М3 — 27 019 пог. м/мес.</p>
+  </div>
+
+  <h3 class="calc-h"><span>2</span> Конструктор сравнения фрез</h3>
+  <p class="intro" style="margin-bottom:14px">Считает с нуля по любым фрезам. Впишите цену, угол, число зубьев, переточки и пробег, стоимость владения посчитается сразу. Числа в таблице примерные, замените на свои.</p>
+  <div class="calc">
+    <div class="ctbl-wrap"><table class="ctbl" id="ctbl">
+      <thead><tr>
+        <th>Фреза</th><th>Угол,&nbsp;°</th><th>Зубьев</th><th>Цена,&nbsp;₽</th><th>Переточек</th><th>Цена&nbsp;переточки,&nbsp;₽</th><th>Резерв,&nbsp;₽</th><th>Пробег,&nbsp;тыс.&nbsp;м</th><th class="out">₽/пог.&nbsp;м</th><th></th>
+      </tr></thead>
+      <tbody id="ctbody"></tbody>
+    </table></div>
+    <button type="button" id="addrow" class="btn2">+ Добавить фрезу</button>
+    <div class="calc-top" style="margin-top:26px">
+      <label for="vol2">Объём кромки в месяц</label>
+      <div class="vol-read"><span id="v2val">40 000</span><small> пог. м/мес</small></div>
+    </div>
+    <input id="vol2" class="slider" type="range" min="2000" max="80000" step="500" value="40000" aria-label="Объём кромки для сравнения фрез"/>
+    <div class="ticks"><span>2 000</span><span>40 000</span><span>80 000</span></div>
+    <div id="c2bars" class="calc-bars"></div>
+    <p id="c2note" class="calc-note"></p>
+    <p class="calc-foot">Стоимость владения = (цена + переточек × цена переточки + резерв) / пробег. Месячные затраты на инструмент = стоимость владения × объём.</p>
   </div>
 </div></section>
 
@@ -498,26 +544,26 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}
   <div class="lab"><span class="no">09</span><h2>Вопросы и ответы</h2></div>
   <p class="intro">Если у вас есть вопросы, часть ответов я подготовил заранее. Здесь собрано то, что обычно спрашивают на защите, от выбора базового угла до устойчивости расчёта. Загляните, прежде чем спросить, возможно, ответ уже тут.</p>
   <div class="faq">
-    <div class="qa"><div class="q"><span class="mk">В</span><span>Почему за базу взят угол 30°, а не другой?</span></div><div class="a">Это реальная точка отсчёта модельного цеха. На станке Brandt стоит фреза Green Tools GT 30Gr с углом 30°, от неё я и считал все переходы.</div></div>
-    <div class="qa"><div class="q"><span class="mk">В</span><span>Если у 70° самый дешёвый километр кромки, почему лидер 48°?</span></div><div class="a">У p-System 70° стоимость владения ниже, но вход 1,2 млн ₽ и окупаемость 1,85 года. <b>DIAREX 48°</b> берёт малым CAPEX 340 тыс. ₽ и большим NPV на горизонте 3 года. На крупных объёмах и длинном горизонте p-System выходит вперёд, поэтому он в рекомендациях для крупносерийки.</div></div>
-    <div class="qa"><div class="q"><span class="mk">В</span><span>Насколько надёжны исходные цены и ресурсы?</span></div><div class="a">Цифры из каталогов LEUCO и Leitz, прайсов поставщиков 2025–2026 и тарифов сервиса Санкт-Петербурга и Москвы. Разброс я заложил в Монте-Карло, поэтому вывод не держится на одном значении.</div></div>
-    <div class="qa"><div class="q"><span class="mk">В</span><span>А если объём заказов просядет?</span></div><div class="a">М2 выходит в ноль уже на 11 370 пог. м в месяц. До рабочих 40 000 запас 71,6 %. NPV переживает падение объёма на треть и рост ставки дисконтирования до 40 %.</div></div>
-    <div class="qa"><div class="q"><span class="mk">В</span><span>Инфляция и повышение НДС учтены?</span></div><div class="a">Да. Реальная ставка 11,11 % по уравнению Фишера прибавляет к NPV от 22 до 49 %. Повышение НДС до 22 % плательщику на ОСНО ничего не меняет, на УСН снимает 0,7–3,5 %.</div></div>
-    <div class="qa"><div class="q"><span class="mk">В</span><span>Почему простои приняты нулевыми?</span></div><div class="a">В каждом варианте заложен резервный комплект. Пока одна фреза в переточке, работает вторая. Так варианты сравниваются честно, без спора о логистике сервиса.</div></div>
-    <div class="qa"><div class="q"><span class="mk">В</span><span>В чём новизна, ведь NPV и стоимость владения давно известны?</span></div><div class="a">Я связал геометрию фрезы, аксиальный угол, с полной стоимостью владения именно для фуговальной операции. Переточка считается по числу PCD-пластин, а итог сведён в матрицу масштаб→геометрия. В русскоязычных источниках такого расчёта не нашёл.</div></div>
-    <div class="qa"><div class="q"><span class="mk">В</span><span>Это работает только на вашем предприятии?</span></div><div class="a">Нет. Подставляете свой объём кромки, свои цены и тарифы сервиса, формулы те же. Цех подойдёт любой.</div></div>
-    <div class="qa"><div class="q"><span class="mk">В</span><span>Почему горизонт расчёта именно три года?</span></div><div class="a">Это привычный срок планирования оснастки на мебельном производстве. На нём уже видна разница между вариантами, а прогноз ещё реалистичен.</div></div>
-    <div class="qa"><div class="q"><span class="mk">В</span><span>Откуда ставка дисконтирования 20 %?</span></div><div class="a">Она близка к стоимости денег для мебельного бизнеса при дорогих кредитах 2025–2026. Для контроля я пересчитал на реальную 11,11 % по Фишеру, порядок выводов не изменился.</div></div>
-    <div class="qa"><div class="q"><span class="mk">В</span><span>Что такое DIAREX airFace и чем он хорош?</span></div><div class="a">Стальная напайная фреза LEUCO с PCD-пластинами, покрытием airFace и углом 48°. Чистый рез, большой ресурс и низкая удельная стоимость при умеренной цене входа.</div></div>
-    <div class="qa"><div class="q"><span class="mk">В</span><span>Откуда берётся экономия при большем угле?</span></div><div class="a">Сила резания меньше, ресурс больше. Реже переточки и замены, выше скорость подачи. На метр кромки приходится меньше затрат на инструмент и сервис.</div></div>
-    <div class="qa"><div class="q"><span class="mk">В</span><span>Как считалась стоимость переточки?</span></div><div class="a">По числу PCD-пластин на корпусе и тарифу сервиса 64 ₽ за миллиметр затачиваемой грани. Больше пластин, дороже переточка, это прямо заложено в модель.</div></div>
-    <div class="qa"><div class="q"><span class="mk">В</span><span>Что именно варьировалось в Монте-Карло?</span></div><div class="a">10 000 случайных сценариев по ценам, ресурсу и объёму производства. У М1, М2 и М6 NPV положителен во всех прогонах, у М3 в 99,7 %.</div></div>
-    <div class="qa"><div class="q"><span class="mk">В</span><span>Почему скорость подачи у вариантов разная?</span></div><div class="a">Больший угол позволяет вести кромку быстрее без потери качества. В расчёте подача растёт с 10–12 м/мин у базовых фрез до 22 м/мин у p-System.</div></div>
-    <div class="qa"><div class="q"><span class="mk">В</span><span>Зачем нужна сменно-ножевая система SmartJointer?</span></div><div class="a">Это бюджетный вход, 220 тыс. ₽, ножи меняются без отправки в сервис. NPV скромнее, но при малом бюджете и небольших объёмах вариант разумный, это мероприятие М6.</div></div>
-    <div class="qa"><div class="q"><span class="mk">В</span><span>А что с шумом и условиями труда?</span></div><div class="a">Больший угол работает тише. Снижение шума к нормативу СанПиН экономит 120–150 тыс. ₽ в год на компенсациях за вредность, это эффект вне денежного потока.</div></div>
-    <div class="qa"><div class="q"><span class="mk">В</span><span>Можно ли доверять каталожным данным LEUCO?</span></div><div class="a">Каталог даёт ресурс по углам, я сверил его с рыночной статистикой пробегов и ценами поставщиков. Где данные расходились, брал консервативную оценку и закладывал разброс в симуляцию.</div></div>
-    <div class="qa"><div class="q"><span class="mk">В</span><span>Почему мероприятие М7 с балансировкой в цеху не прошло?</span></div><div class="a">Балансировочный станок за 6 млн ₽ на один кромкооблицовочный станок не окупается. Смысл появляется, только если распределить его стоимость на весь парк инструмента.</div></div>
-    <div class="qa"><div class="q"><span class="mk">В</span><span>Какие эффекты остались за рамками денег?</span></div><div class="a">Выход в премиум-сегмент с PUR-клеями и лазерной кромкой, прирост производительности линии и более тихий участок. В NPV они не входят, но усиливают решение.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>Почему за базу взят угол 30°, а не другой?</span></div><div class="a">На предприятии стоит фреза с аксиальным углом 30°, от неё я и считал переходы. Эта геометрия самая распространённая на рынке, поэтому она логичная точка отсчёта.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>Если у 70° самый дешёвый километр кромки, почему лидер 48°?</span></div><div class="a">У p-System 70° стоимость владения ниже, но вход 1,2 млн ₽ и окупаемость 1,85 года. <b>DIAREX 48°</b> берёт малым CAPEX 340 тыс. ₽ и большим NPV на горизонте 3 года. На крупных объёмах и длинном горизонте p-System выходит вперёд, поэтому он в рекомендациях для крупносерийки.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>Насколько надёжны исходные цены и ресурсы?</span></div><div class="a">Цифры из каталогов LEUCO и Leitz, прайсов поставщиков 2025–2026 и тарифов сервиса Санкт-Петербурга и Москвы. Разброс я заложил в Монте-Карло, поэтому вывод не держится на одном значении.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>А если объём заказов просядет?</span></div><div class="a">М2 выходит в ноль уже на 11 370 пог. м в месяц. До рабочих 40 000 запас 71,6 %. NPV переживает падение объёма на треть и рост ставки дисконтирования до 40 %.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>Инфляция и повышение НДС учтены?</span></div><div class="a">Да. Реальная ставка 11,11 % по уравнению Фишера прибавляет к NPV от 22 до 49 %. Повышение НДС до 22 % плательщику на ОСНО ничего не меняет, на УСН снимает 0,7–3,5 %.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>Почему простои приняты нулевыми?</span></div><div class="a">В каждом варианте заложен резервный комплект. Пока одна фреза в переточке, работает вторая. Так варианты сравниваются честно, без спора о логистике сервиса.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>В чём новизна, ведь NPV и стоимость владения давно известны?</span></div><div class="a">Я связал геометрию фрезы, аксиальный угол, с полной стоимостью владения именно для фуговальной операции. Переточка считается по числу PCD-пластин, а итог сведён в матрицу масштаб→геометрия. В русскоязычных источниках такого расчёта не нашёл.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>Это работает только на вашем предприятии?</span></div><div class="a">Нет. Подставляете свой объём кромки, свои цены и тарифы сервиса, формулы те же. Цех подойдёт любой.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>Почему горизонт расчёта именно три года?</span></div><div class="a">Это привычный срок планирования оснастки на мебельном производстве. На нём уже видна разница между вариантами, а прогноз ещё реалистичен.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>Откуда ставка дисконтирования 20 %?</span></div><div class="a">Она близка к стоимости денег для мебельного бизнеса при дорогих кредитах 2025–2026. Для контроля я пересчитал на реальную 11,11 % по Фишеру, порядок выводов не изменился.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>Что такое DIAREX airFace и чем он хорош?</span></div><div class="a">Стальная напайная фреза LEUCO с PCD-пластинами, покрытием airFace и углом 48°. Чистый рез, большой ресурс и низкая удельная стоимость при умеренной цене входа.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>Откуда берётся экономия при большем угле?</span></div><div class="a">Сила резания меньше, ресурс больше. Реже переточки и замены, выше скорость подачи. На метр кромки приходится меньше затрат на инструмент и сервис.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>Как считалась стоимость переточки?</span></div><div class="a">По числу PCD-пластин на корпусе и тарифу сервиса 64 ₽ за миллиметр затачиваемой грани. Больше пластин, дороже переточка, это прямо заложено в модель.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>Что именно варьировалось в Монте-Карло?</span></div><div class="a">10 000 случайных сценариев по ценам, ресурсу и объёму производства. У М1, М2 и М6 NPV положителен во всех прогонах, у М3 в 99,7 %.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>Почему скорость подачи у вариантов разная?</span></div><div class="a">Больший угол позволяет вести кромку быстрее без потери качества. В расчёте подача растёт с 10–12 м/мин у базовых фрез до 22 м/мин у p-System.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>Зачем нужна сменно-ножевая система SmartJointer?</span></div><div class="a">Это бюджетный вход, 220 тыс. ₽, ножи меняются без отправки в сервис. NPV скромнее, но при малом бюджете и небольших объёмах вариант разумный, это мероприятие М6.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>А что с шумом и условиями труда?</span></div><div class="a">Больший угол работает тише. Снижение шума к нормативу СанПиН экономит 120–150 тыс. ₽ в год на компенсациях за вредность, это эффект вне денежного потока.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>Можно ли доверять каталожным данным LEUCO?</span></div><div class="a">Каталог даёт ресурс по углам, я сверил его с рыночной статистикой пробегов и ценами поставщиков. Где данные расходились, брал консервативную оценку и закладывал разброс в симуляцию.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>Почему мероприятие М7 с балансировкой в цеху не прошло?</span></div><div class="a">Балансировочный станок за 6 млн ₽ на один кромкооблицовочный станок не окупается. Смысл появляется, только если распределить его стоимость на весь парк инструмента.</div></div>
+    <div class="qa"><div class="q"><span class="mk"></span><span>Какие эффекты остались за рамками денег?</span></div><div class="a">Выход в премиум-сегмент с PUR-клеями и лазерной кромкой, прирост производительности линии и более тихий участок. В NPV они не входят, но усиливают решение.</div></div>
   </div>
 </div></section>
 
@@ -588,6 +634,71 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}
         : 'При <b>'+rub(V)+'</b> пог. м/мес ни одно мероприятие не выходит в плюс.';
     }
     vol.addEventListener('input',update); update();
+  }
+  // calculator 2 — cutter comparison constructor
+  var ctbody=document.getElementById('ctbody');
+  if(ctbody){
+    var vol2=document.getElementById('vol2'), v2val=document.getElementById('v2val'),
+        c2bars=document.getElementById('c2bars'), c2note=document.getElementById('c2note'),
+        addrow=document.getElementById('addrow');
+    var CUT=[
+      {nm:'Базовая 30°', ang:30, z:6, price:120000, regr:4, regrP:4500, reserve:120000, mil:231},
+      {nm:'DIAREX 48°',  ang:48, z:6, price:320000, regr:8, regrP:8000, reserve:320000, mil:1147},
+      {nm:'p-System 70°',ang:70, z:6, price:320000, regr:4, regrP:25000, reserve:320000, mil:2730}
+    ];
+    var FIELDS=['ang','z','price','regr','regrP','reserve','mil'];
+    function tco(c){ var L=c.mil*1000; if(!(L>0)) return NaN; return (c.price + c.regr*c.regrP + c.reserve)/L; }
+    function render2(){
+      ctbody.innerHTML='';
+      CUT.forEach(function(c,idx){
+        var cells='<td><input class="nm" data-i="'+idx+'" data-k="nm" value="'+c.nm+'"></td>';
+        FIELDS.forEach(function(k){ cells+='<td><input type="number" min="0" data-i="'+idx+'" data-k="'+k+'" value="'+c[k]+'"></td>'; });
+        cells+='<td class="res" data-res="'+idx+'"></td><td><button class="del" data-del="'+idx+'" aria-label="Удалить фрезу">×</button></td>';
+        var tr=document.createElement('tr'); tr.innerHTML=cells; ctbody.appendChild(tr);
+      });
+      upd2();
+    }
+    function upd2(){
+      var V=parseInt(vol2.value,10); v2val.textContent=rub(V);
+      var costs=CUT.map(tco), valid=costs.filter(function(x){return isFinite(x)&&x>0;});
+      var bestC=valid.length?Math.min.apply(null,valid):NaN;
+      CUT.forEach(function(c,idx){
+        var cell=ctbody.querySelector('[data-res="'+idx+'"]'); if(!cell) return;
+        var t=costs[idx];
+        if(isFinite(t)&&t>0){ cell.textContent=ru(t,2)+' ₽'; cell.className='res'+(t===bestC?' best':''); }
+        else { cell.textContent='—'; cell.className='res'; }
+      });
+      var monthly=CUT.map(function(c){ var t=tco(c); return isFinite(t)?t*V:NaN; });
+      var fin=monthly.filter(function(x){return isFinite(x);});
+      var maxM=fin.length?Math.max.apply(null,fin):1, minM=fin.length?Math.min.apply(null,fin):NaN;
+      c2bars.innerHTML='';
+      CUT.forEach(function(c,idx){
+        var m=monthly[idx], ok=isFinite(m);
+        var r=document.createElement('div'); r.className='crow'+(ok&&m===minM?' lead':'');
+        r.innerHTML='<div class="nm">'+(c.nm||'фреза')+'<small>'+(c.ang||'?')+'°, Z'+(c.z||'?')+'</small></div>'+
+          '<div class="track"><div class="fill" style="width:'+(ok?Math.max(4,m/maxM*100):0)+'%"></div></div>'+
+          '<div class="val pos">'+(ok?rub(m)+' ₽/мес':'—')+'</div>';
+        c2bars.appendChild(r);
+      });
+      var ranked=CUT.map(function(c,i){return {n:c.nm,m:monthly[i]};}).filter(function(o){return isFinite(o.m);});
+      if(ranked.length){ ranked.sort(function(a,b){return a.m-b.m;});
+        c2note.innerHTML='Дешевле всех в эксплуатации при <b>'+rub(V)+'</b> пог. м/мес: <b>'+ranked[0].n+'</b> — '+rub(ranked[0].m)+' ₽/мес на инструмент.';
+      } else { c2note.textContent='Заполните пробег и цены, чтобы увидеть результат.'; }
+    }
+    ctbody.addEventListener('input', function(e){
+      var i=e.target.dataset.i, k=e.target.dataset.k; if(i==null||k==null) return;
+      CUT[i][k] = (k==='nm') ? e.target.value : (parseFloat(e.target.value)||0);
+      upd2();
+    });
+    ctbody.addEventListener('click', function(e){
+      var d=e.target.dataset.del; if(d==null) return;
+      if(CUT.length>1){ CUT.splice(parseInt(d,10),1); render2(); }
+    });
+    addrow.addEventListener('click', function(){
+      CUT.push({nm:'Новая фреза', ang:45, z:6, price:100000, regr:5, regrP:6000, reserve:100000, mil:500}); render2();
+    });
+    vol2.addEventListener('input', upd2);
+    render2();
   }
   // reveal + triggers
   if(!rm) document.documentElement.classList.add('anim-on');
